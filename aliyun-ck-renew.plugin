@@ -1,0 +1,8 @@
+#!name=阿里云CK自动续期
+#!desc=每6小时请求getUser合并Set-Cookie续期aliyunWeb_data
+
+[Script]
+阿里云CK续期 = type=cron, cronexp=0 */6 * * *, script-path=https://raw.githubusercontent.com/nihyu/loon-scripts/main/aliyun-ck-renew.js
+
+[MITM]
+hostname = developer.aliyun.com

@@ -1,8 +1,10 @@
 #!name=阿里云CK自动续期
-#!desc=每6小时请求getUser合并Set-Cookie续期aliyunWeb_data
+#!desc=每2小时带token请求开发者社区保活并合并Set-Cookie写回aliyunWeb_data；打开阿里云APP积分商城时自动抓新CK。只通知真续期/失效，不做监控式通知。
 
 [Script]
-cron "0 */6 * * *" script-path=https://raw.githubusercontent.com/nihyu/loon-scripts/main/aliyun-ck-renew.js, tag=阿里云CK续期
+cron "0 */2 * * *" then script("https://raw.githubusercontent.com/nihyu/loon-scripts/main/aliyun-ck-renew.js") with tag="阿里云CK续期", timeout=120
+generic then script("https://raw.githubusercontent.com/nihyu/loon-scripts/main/aliyun-ck-renew.js") with tag="阿里云CK立即续期", timeout=120
+response if ${url} ~= /^https?:\/\/developer\.aliyun\.com\/developer\/api\/my\/user\/getUser/ then script("https://raw.githubusercontent.com/nihyu/loon-scripts/main/aliyun-ck-renew.js") with tag="阿里云CK自动抓取", timeout=60, requires_body=true
 
 [MITM]
 hostname = developer.aliyun.com
